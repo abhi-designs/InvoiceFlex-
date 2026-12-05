@@ -55,9 +55,11 @@ padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);box-sizing:border
  #if-splash .if-s-bar b{animation:none!important;transform:scaleX(.6)}}
 
 /* ---- intro video ---- */
-#if-intro{position:fixed;inset:0;z-index:2147482990;display:grid;place-items:center;background:#003A7E;opacity:0;transition:opacity 240ms cubic-bezier(.2,0,0,1)}
-#if-intro.on{opacity:1}
-#if-intro video{width:100%;height:100%;object-fit:contain;background:#003A7E}
+#if-intro{position:fixed;inset:0;z-index:2147482990;overflow:hidden;background:#0B3F86;opacity:0;visibility:hidden;pointer-events:none;transition:opacity 240ms cubic-bezier(.2,0,0,1),visibility 0s linear 240ms}
+#if-intro.on{opacity:1;visibility:visible;pointer-events:auto;transition:opacity 240ms cubic-bezier(.2,0,0,1)}
+#if-intro video{position:absolute;display:block;background:transparent}
+#if-intro .if-i-main{inset:0;width:100%;height:100%;object-fit:contain}
+#if-intro .if-i-bg{left:-10%;top:-10%;width:120%;height:120%;object-fit:cover;filter:blur(38px) saturate(1.15);transform:translateZ(0)}
 #if-intro .if-i-top{position:absolute;left:0;right:0;top:0;height:3px;background:rgba(255,255,255,.25)}
 #if-intro .if-i-top b{display:block;height:100%;background:#fff;transform-origin:left;transform:scaleX(0)}
 #if-intro button{position:absolute;min-height:48px;min-width:48px;padding:0 18px;border:0;border-radius:999px;background:rgba(0,30,80,.55);color:#fff;font:600 15px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform 120ms cubic-bezier(.2,0,0,1),background-color 120ms}
@@ -67,3 +69,9 @@ padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);box-sizing:border
 #if-intro .if-i-snd{bottom:calc(env(safe-area-inset-bottom) + 20px);right:16px}
 @media (hover:hover){#if-intro button:hover{background:rgba(0,30,80,.75)}}
 @media (prefers-reduced-motion:reduce){#if-intro,#if-splash{transition:none}}
+
+/* ---- page-change progress bar ---- */
+#if-nav{position:fixed;left:0;right:0;top:0;height:3px;z-index:2147482999;pointer-events:none;background:rgba(0,77,159,.14)}
+#if-nav b{display:block;height:100%;background:linear-gradient(90deg,#0B63C8,#4AA3FF);transform-origin:left;transform:scaleX(.08);animation:ifnav 2.4s cubic-bezier(.2,0,0,1) forwards}
+@keyframes ifnav{to{transform:scaleX(.9)}}
+@media (prefers-reduced-motion:reduce){#if-nav b{animation:none;transform:scaleX(.6)}}

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'invoiceflex-app-v3';
+const CACHE_NAME = 'invoiceflex-app-v4';
 const CORE_ASSETS = [
   './',
   'index.html',
@@ -49,6 +49,8 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
   if (url.pathname.startsWith('/api/')) return;
+  // let the browser stream video itself (cached full responses break range requests, especially on Safari)
+  if (req.headers.has('range') || /\.(mp4|webm|mov)$/i.test(url.pathname)) return;
 
   // Network-first for HTML pages, CSS, and JS so updates apply immediately without stale UI glitches
   const isCodeOrDoc =

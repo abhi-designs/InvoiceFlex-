@@ -4431,7 +4431,7 @@ window.IFCloud.ready.catch(function () {}).then(function () {
       if (firstInv) {
         activeDocData = firstInv;
       } else {
-        const previewRoot = document.querySelector('.invoice-preview-container') || document.querySelector('.main-content');
+        const previewRoot = document.querySelector('.invoice-preview-container') || document.querySelector('.main-content') || document.querySelector('main') || document.body;
         if (previewRoot) {
           previewRoot.innerHTML = `
             <div class="card" style="max-width:540px;margin:60px auto;text-align:center;padding:48px 24px;">
@@ -4445,8 +4445,8 @@ window.IFCloud.ready.catch(function () {}).then(function () {
               </div>
             </div>
           `;
-          return;
         }
+        return;
       }
     }
 
