@@ -1,0 +1,69 @@
+/* InvoiceFlex splash + intro video. Self-contained: only #if-splash / #if-intro. */
+#if-splash{--w:clamp(136px,40vw,176px);--ease:cubic-bezier(.2,0,0,1);--emph:cubic-bezier(.05,.7,.1,1);
+--spring:linear(0,.12 4%,.46 10%,.82 17%,1.05 24%,1.11 30%,1.07 37%,1.01 49%,.985 60%,1.003 76%,1);
+position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;color:#fff;
+background:radial-gradient(120% 80% at 50% 38%,#0B63C8 0%,#004D9F 55%,#003A7E 100%);
+font:800 25px/1.2 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);box-sizing:border-box;transition:opacity 480ms var(--ease)}
+#if-splash.wait{visibility:hidden}
+#if-splash.out{opacity:0;pointer-events:none}
+#if-splash *{box-sizing:border-box}
+.if-s-wrap{display:grid;justify-items:center;gap:30px}
+.if-s-stage{position:relative;width:var(--w);aspect-ratio:1;will-change:transform}
+.if-s-shadow{position:absolute;inset:7% 7% -5%;border-radius:26%;background:rgba(0,18,60,.55);filter:blur(20px);opacity:0;transform:translateY(12px) scale(.9)}
+.if-s-pop{position:absolute;inset:0;will-change:transform}
+.if-s-tile{position:absolute;inset:0;border-radius:24%;background:#fff;overflow:hidden;opacity:0;will-change:transform,opacity,filter;transform:translateZ(0)}
+.if-s-logo{position:absolute;left:17%;top:17%;width:66%;height:auto;aspect-ratio:256/261;object-fit:contain;opacity:0;will-change:transform,opacity,filter}
+.if-s-glint{position:absolute;inset:0;overflow:hidden;border-radius:24%;pointer-events:none}
+.if-s-glint i{position:absolute;top:-10%;bottom:-10%;left:0;width:45%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.9),transparent);transform:translateX(-130%) skewX(-14deg);opacity:0}
+.if-s-word{opacity:0;letter-spacing:.2px;will-change:transform,opacity,filter}
+.if-s-bar{width:116px;height:3px;border-radius:3px;background:rgba(255,255,255,.25);overflow:hidden;opacity:0}
+.if-s-bar b{display:block;height:100%;background:#fff;transform-origin:left;transform:scaleX(.06)}
+#if-splash.done .if-s-bar b{animation:none!important;transform:scaleX(1);transition:transform 180ms var(--ease)}
+#if-splash.play .if-s-shadow{animation:ifsh 760ms var(--ease) 100ms both}
+#if-splash.play .if-s-tile{animation:ifts 820ms var(--spring) 60ms both,iftr 820ms var(--spring) 60ms both,ifto 200ms linear 60ms both,iftb 600ms var(--ease) 60ms both}
+@keyframes ifts{from{scale:.04}to{scale:1}}
+@keyframes iftr{from{rotate:-30deg}to{rotate:0deg}}
+@keyframes ifto{to{opacity:1}}
+@keyframes iftb{from{filter:blur(18px)}to{filter:blur(0)}}
+@keyframes ifsh{to{opacity:1;transform:none}}
+#if-splash.play .if-s-logo{animation:iflg 640ms var(--emph) 380ms both}
+@keyframes iflg{from{opacity:0;transform:scale(.7);filter:blur(10px)}to{opacity:1;transform:none;filter:blur(0)}}
+#if-splash.play .if-s-glint i{animation:ifgl 900ms var(--ease) 1.05s both}
+@keyframes ifgl{0%{opacity:0;transform:translateX(-130%) skewX(-14deg)}15%{opacity:.8}100%{opacity:0;transform:translateX(330%) skewX(-14deg)}}
+#if-splash.play .if-s-stage{animation:iflift 560ms var(--emph) .95s both}
+@keyframes iflift{from{transform:translateY(22px)}to{transform:none}}
+#if-splash.play .if-s-word{animation:ifwd 640ms var(--emph) 1.1s both}
+@keyframes ifwd{from{opacity:0;transform:translateY(12px);filter:blur(9px)}to{opacity:1;transform:none;filter:blur(0)}}
+#if-splash.play .if-s-pop{animation:iffloat 2.8s ease-in-out 1.9s infinite}
+@keyframes iffloat{50%{transform:translateY(-4px)}}
+#if-splash.play .if-s-bar{animation:iffade 240ms linear 1.5s both}
+#if-splash.play .if-s-bar b{animation:ifload 3s var(--ease) 1.5s both}
+@keyframes iffade{to{opacity:1}}
+@keyframes ifload{0%{transform:scaleX(.06)}70%{transform:scaleX(.85)}100%{transform:scaleX(.92)}}
+/* quick version for later page loads in the same session */
+#if-splash.fast .if-s-tile{animation:ifts 520ms var(--spring) both,ifto 160ms linear both,iftb 380ms var(--ease) both!important}
+#if-splash.fast .if-s-logo{animation:iflg 420ms var(--emph) 120ms both!important}
+#if-splash.fast .if-s-glint i{animation:none!important}
+#if-splash.fast .if-s-stage{animation:iflift 400ms var(--emph) 200ms both!important}
+#if-splash.fast .if-s-word{animation:ifwd 420ms var(--emph) 260ms both!important}
+#if-splash.fast .if-s-bar{animation:iffade 200ms linear 300ms both!important}
+#if-splash.fast .if-s-shadow{animation:ifsh 400ms var(--ease) both!important}
+@media (prefers-reduced-motion:reduce){
+ #if-splash .if-s-tile,#if-splash .if-s-logo,#if-splash .if-s-word,#if-splash .if-s-bar,#if-splash .if-s-shadow,#if-splash .if-s-stage{animation:iffade 200ms linear both!important}
+ #if-splash .if-s-glint i,#if-splash .if-s-pop{animation:none!important}
+ #if-splash .if-s-bar b{animation:none!important;transform:scaleX(.6)}}
+
+/* ---- intro video ---- */
+#if-intro{position:fixed;inset:0;z-index:2147482990;display:grid;place-items:center;background:#003A7E;opacity:0;transition:opacity 240ms cubic-bezier(.2,0,0,1)}
+#if-intro.on{opacity:1}
+#if-intro video{width:100%;height:100%;object-fit:contain;background:#003A7E}
+#if-intro .if-i-top{position:absolute;left:0;right:0;top:0;height:3px;background:rgba(255,255,255,.25)}
+#if-intro .if-i-top b{display:block;height:100%;background:#fff;transform-origin:left;transform:scaleX(0)}
+#if-intro button{position:absolute;min-height:48px;min-width:48px;padding:0 18px;border:0;border-radius:999px;background:rgba(0,30,80,.55);color:#fff;font:600 15px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform 120ms cubic-bezier(.2,0,0,1),background-color 120ms}
+#if-intro button:active{transform:scale(.97)}
+#if-intro button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#if-intro .if-i-skip{top:calc(env(safe-area-inset-top) + 16px);right:16px}
+#if-intro .if-i-snd{bottom:calc(env(safe-area-inset-bottom) + 20px);right:16px}
+@media (hover:hover){#if-intro button:hover{background:rgba(0,30,80,.75)}}
+@media (prefers-reduced-motion:reduce){#if-intro,#if-splash{transition:none}}
